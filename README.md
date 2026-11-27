@@ -27,4 +27,4 @@ npm run build    # static output in dist/
 | `audios/` | Every sound file. `src/audio.js` finds them by name (`pigeons`, and any file whose name contains `ruffle`); drop a file in and it is bundled |
 
 `wormhole.html` is the earlier single-file version, kept for reference.
-# transit-of-lost-stuff
+
