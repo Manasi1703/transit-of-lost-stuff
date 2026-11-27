@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Wormhole Transit</title>
+    <style>.info{opacity:0;pointer-events:none}</style>
+</head>
+  <body>
+    <button id="close" class="close" type="button" aria-label="Back to the hallway" hidden>&times;</button>
+    <aside id="info" class="info" aria-live="polite" aria-label="About this exhibit">
+      <div class="info-no" id="info-no"></div>
+      <div class="info-title" id="info-title"></div>
+      <div class="info-body" id="info-body"></div>
+    </aside>
+    <aside id="info-r" class="info info-r" aria-label="Exhibit details">
+      <button id="scope-pick" class="scope-pick" type="button" hidden aria-label="Pick up the magnifying glass">
+        <svg viewBox="0 0 110 110" width="84" height="84" aria-hidden="true"><circle cx="44" cy="44" r="34" fill="rgba(207,230,238,.45)" stroke="#2b2e35" stroke-width="7"/><circle cx="44" cy="44" r="30" fill="none" stroke="#b8893d" stroke-width="1.5"/><path d="M70 70 L84 84" stroke="#b8893d" stroke-width="9" stroke-linecap="round"/><path d="M80 80 L100 100" stroke="#2b2e35" stroke-width="12" stroke-linecap="round"/></svg>
+        <span>Magnifying glass<br>Click to pick up</span>
+      </button>
+      <dl class="info-facts" id="info-facts"></dl>
+      <div class="info-credit" id="info-credit"></div>
+    </aside>
+    <canvas id="gl" aria-label="A gridded tunnel lined with images that you travel through as you scroll"></canvas>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
