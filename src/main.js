@@ -227,7 +227,7 @@ const LIFT = 0.5 / WALL;   // raise wall windows 0.5 units off the sill toward e
     const scene = i % scenes.length, len = CELL_S * 0.94 / wallStretch(sMid, sl.cell), mesh = patch(sMid, uOfCell(sl.cell), len, sl.size * 0.94, sl.side, textures[scene]);
     hung.push({ s: sMid, scene, mesh, cell: sl.cell, size: sl.size, k, len });
     // the name goes on the wall in the cell before the alcove, so a person walking forward reads it first and then reaches the window
-    const crowded = i > 0 && k - cands[i - 1].k < 2;   // the window before is right next door: its own window would sit under this name, so the name goes after the alcove instead
+    const crowded = i > 0 && k - cands[i - 1].k < 2 && cands[i - 1].sl.cell === sl.cell;   // the window before is right next door: its own window would sit under this name, so the name goes after the alcove instead
     patch(crowded ? sMid + CELL_S : sMid - CELL_S, uOfCell(sl.cell), CELL_S * 0.8, 1.0, sl.side, labelCanvas(scene, CELL_S * 0.8, 1.0));
   });
 }
@@ -341,6 +341,7 @@ loadWindowModel().then(proto => {
     const n = f.r.clone().multiplyScalar(-sgn), xa = f.t.clone().multiplyScalar(-sgn);
     const w = proto.make(); w.group.matrixAutoUpdate = false;
     w.group.matrix.makeBasis(xa, f.u, n).setPosition(Pw.addScaledVector(n, proto.depth / 2 - 0.02));
+    if (h.scene === ECHO_SCENE) w.group.traverse(o => { o.renderOrder = 20; });   // drawn after the fogged pane behind it, so the sash bars stay in front of the glass
     scene.add(w.group); h.win = w;
   }
 });
@@ -600,7 +601,7 @@ function makePortal(wins, ref, ready, range = 20) {
     }
   };
 }
-const portals = [makePortal(hung.filter(h => h.scene === 0), 1, () => true), makePortal(hung.filter(h => h.scene === PIGEON_SCENE), 2, pigeonReady), makePortal(hung.filter(h => h.scene === EMAIL_SCENE), 3, () => true), makePortal(hung.filter(h => h.scene === DANDELION_SCENE), 4, () => true), makePortal(hung.filter(h => h.scene === TERMS_SCENE), 5, () => true, 9), makePortal(hung.filter(h => h.scene === ECHO_SCENE), 6, () => false)];   // the glass is a flat pane: seen along the wall from the hallway it would be an empty slab, so the window stays painted until it is opened   // the paper only shows through the glass at a glance from close by: further off it is painted
+const portals = [makePortal(hung.filter(h => h.scene === 0), 1, () => true), makePortal(hung.filter(h => h.scene === PIGEON_SCENE), 2, pigeonReady), makePortal(hung.filter(h => h.scene === EMAIL_SCENE), 3, () => true), makePortal(hung.filter(h => h.scene === DANDELION_SCENE), 4, () => true), makePortal(hung.filter(h => h.scene === TERMS_SCENE), 5, () => true, 9), makePortal(hung.filter(h => h.scene === ECHO_SCENE), 6, () => true)];   // the fogged pane sits right behind the glass, so it reads well from the hallway too: show it live
 
 // ---------- render ----------
 const fc = mkFrame(), fl = mkFrame(), target = new THREE.Vector3(), camRight = new THREE.Vector3(), tmpN = new THREE.Vector3();

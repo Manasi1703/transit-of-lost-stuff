@@ -32,6 +32,6 @@ export const scenes = [
     const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, "#9a968a"); v.addColorStop(0.6, "#84817a"); v.addColorStop(1, "#c9bda9"); g.fillStyle = v; g.fillRect(0, 0, w, h);
     const lamp = g.createRadialGradient(w * 0.48, h * 0.2, 2, w * 0.48, h * 0.2, w * 0.4); lamp.addColorStop(0, "rgba(255,255,255,.95)"); lamp.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = lamp; g.fillRect(0, 0, w, h);
     g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 1.2; for (let i = 0; i < 9; i++) { const x = R(8, w - 8), y = R(0, h * 0.4); g.beginPath(); g.moveTo(x, y); g.lineTo(x + R(-3, 3), y + R(50, h * 0.55)); g.stroke(); }
-    for (let i = 0; i < 420; i++) { const x = R(0, w), y = R(h * 0.2, h * 0.8), r = R(1.2, 3.8); g.fillStyle = "rgba(50,46,38,.7)"; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.arc(x - r * 0.3, y - r * 0.35, r * 0.35, 0, 7); g.fill(); }
+    for (let i = 0; i < 420; i++) { const x = R(0, w), y = R(h * 0.2, h * 0.8), r = R(0.5, 1.6); g.fillStyle = "rgba(70,66,58,.35)"; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.arc(x - r * 0.3, y - r * 0.35, r * 0.35, 0, 7); g.fill(); }
     paintSash(g, w, h); }]
 ];
